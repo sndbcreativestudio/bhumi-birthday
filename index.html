@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHUMI_CORE_ACCESS</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Mono&display=swap');
+
+        body {
+            margin: 0;
+            background: #050505;
+            color: #00f2ff;
+            font-family: 'Space Mono', monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Terminal Loading Screen */
+        #loader {
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .line {
+            margin: 5px 0;
+            opacity: 0;
+            animation: fadeIn 0.2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* The Main Card */
+        #main-card {
+            display: none;
+            width: 380px;
+            height: 600px;
+            background: #111;
+            border: 2px solid #00f2ff;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.3);
+            overflow: hidden;
+            position: relative;
+            animation: slideUp 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100vh);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .photo-frame {
+            height: 60%;
+            width: 100%;
+            background-image: url('bhumi.jpg');
+            /* Ensure photo is named bhumi.jpg */
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(20%) brightness(90%);
+            border-bottom: 2px solid #00f2ff;
+        }
+
+        .text-content {
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2rem;
+            margin: 0;
+            color: #00f2ff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #bbb;
+            margin-top: 15px;
+        }
+
+        .status-tag {
+            display: inline-block;
+            background: rgba(0, 242, 255, 0.1);
+            color: #00f2ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border: 1px solid #00f2ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader"></div>
+
+    <div id="main-card">
+        <div class="photo-frame"></div>
+        <div class="text-content">
+            <div class="status-tag">PROTOCOL: SISTER_LEGACY</div>
+            <h1>BHUMI</h1>
+            <p>
+                To the girl who is the foundation of our family.
+                Like your name, you are the world to us.
+                Strong, resilient, and absolutely one-of-a-kind.
+            </p>
+            <div style="margin-top: 20px; font-weight: bold; color: #00f2ff;">
+                [ UNSTOPPABLE SINCE DAY 1 ]
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loader = document.getElementById('loader');
+        const card = document.getElementById('main-card');
+        const commands = [
+            "> LOCATING DATABASE: BHUMI...",
+            "> ANALYZING TEMPERAMENT... [FIRE]",
+            "> ANALYZING LOYALTY... [INFINITE]",
+            "> SCANNING SIBLING BOND... [ENCRYPTED]",
+            "> STATUS: SHE IS THE MAIN CHARACTER.",
+            "> OVERRIDING SYSTEM FOR CELEBRATION...",
+            "> DEPLOYING LOVE_PACKET.EXE...",
+            "> ACCESS GRANTED."
+        ];
+
+        let i = 0;
+        function runLoader() {
+            if (i < commands.length) {
+                const p = document.createElement('div');
+                p.className = 'line';
+                p.textContent = commands[i];
+                loader.appendChild(p);
+                i++;
+                setTimeout(runLoader, 500);
+            } else {
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    revealCard();
+                }, 1000);
+            }
+        }
+
+        function revealCard() {
+            card.style.display = 'block';
+
+            // Cyber-style Confetti (Blues and Silvers)
+            var end = Date.now() + (2 * 1000);
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#00f2ff', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#00f2ff', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        runLoader();
+    </script>
+</body>
+
+</html>
